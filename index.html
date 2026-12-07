@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>保健课实操 · 5分钟考前图文速览</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #fffdf9;
+    --ink: #1f1d1a;
+    --muted: #665f56;
+    --line: #e5ded3;
+    --accent: #c2410c;
+    --accent-soft: #fff1e8;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --green: #166534;
+    --green-soft: #ecfdf5;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #92400e;
+    --amber-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Sticky mobile nav */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 253, 249, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 10px;
+  }
+  .nav-row {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-row::-webkit-scrollbar { display: none; }
+  .nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--ink);
+    background: #f1ece3;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .nav a.hot { background: var(--accent); color: #fff; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 14px 12px 24px; }
+
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .hero h1 { margin: 0 0 4px; font-size: 20px; }
+  .hero p { margin: 0; font-size: 13px; color: var(--muted); }
+  .stat-row {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .pill {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid #bbf7d0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  /* 60s Rescue box */
+  .rescue {
+    background: var(--amber-soft);
+    border: 1.5px solid #f59e0b;
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 18px;
+  }
+  .rescue h2 { margin: 0 0 8px; font-size: 16px; color: var(--amber); }
+  .rescue-list { margin: 0; padding-left: 18px; font-size: 14px; }
+  .rescue-list li { margin-bottom: 6px; }
+  .rescue-list li:last-child { margin-bottom: 0; }
+
+  .sec-head {
+    margin: 22px 2px 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    scroll-margin-top: 56px;
+  }
+  .sec-head h2 { margin: 0; font-size: 18px; }
+  .sec-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(31,29,26,0.03);
+  }
+  .card.done { border-color: #86efac; background: #f9fffb; }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+  .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .chk-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: #faf7f2;
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .card.done .chk-btn { background: var(--green-soft); color: var(--green); border-color: #86efac; }
+
+  .svg-box {
+    background: #faf7f1;
+    border: 1px solid #ece5d9;
+    border-radius: 12px;
+    padding: 8px;
+    margin: 8px 0 10px;
+    text-align: center;
+  }
+  .svg-box svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+
+  .steps { margin: 0 0 10px; padding-left: 18px; font-size: 14px; }
+  .steps li { margin-bottom: 4px; }
+
+  .say {
+    background: var(--blue-soft);
+    border-left: 3.5px solid var(--blue);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    margin-bottom: 7px;
+  }
+  .pit {
+    background: var(--red-soft);
+    border-left: 3.5px solid var(--red);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    color: var(--red);
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 8px 0 10px;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .mini-table th { background: #f3eee6; font-weight: 700; }
+
+  /* Self test */
+  .quiz-box {
+    background: var(--card);
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    padding: 15px;
+    margin-top: 16px;
+    scroll-margin-top: 56px;
+  }
+  .quiz-box h2 { margin: 0 0 6px; font-size: 18px; color: var(--accent); }
+  .q-item {
+    background: #faf7f2;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 10px 0;
+  }
+  .q-title { font-size: 17px; font-weight: 800; color: var(--ink); margin: 3px 0 6px; }
+  .q-ask { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .q-ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .q-ans.show { display: block; }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 11px 12px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .foot-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-row">
+    <a href="#rescue" class="hot">⚡60秒总表</a>
+    <a href="#secA">包扎(5)</a>
+    <a href="#secB">肩关节(2)</a>
+    <a href="#secC">肌力张力(2)</a>
+    <a href="#secD">PNF(3)</a>
+    <a href="#secQ">🎲抽签考</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>保健课实操 · 5 分钟手机速览</h1>
+    <p>全覆盖今晚 12 个必考签（不考三角巾 & 肩松动）· 进考场前顺手划一遍就稳过</p>
+    <div class="stat-row">
+      <span class="pill" id="doneStat">已过目 0 / 12 签</span>
+      <span style="color:var(--muted);font-size:12px;">点卡片右上角打勾 · 刷新不丢</span>
+    </div>
+  </section>
+
+  <!-- 60s Rescue -->
+  <section class="rescue" id="rescue" style="scroll-margin-top:56px;">
+    <h2>⚡ 进场前 60 秒救命总表（先扫这 4 条）</h2>
+    <ol class="rescue-list">
+      <li><strong>5 种绷带通式</strong>：盖敷料 → <strong>歪放斜角折回压 2 圈起手</strong> → 主体绕法 → <strong>转平绕 2 圈塞最外圈缝隙</strong> → <strong>捏指尖 1 秒报“末梢血运正常”</strong>。</li>
+      <li><strong>肩关节 4 个必背角度</strong>（站直 + 肩外展 90°）：水平内收(屈) <strong>0～135°</strong>、水平外展(伸) <strong>0～40°</strong>（大拇指朝上）；外旋 <strong>0～90°</strong>、内旋 <strong>0～90°</strong>（屈肘 90°）。</li>
+      <li><strong>肌力 vs 肌张力</strong>：肌力＝<strong>使劲屈肘对抗</strong>（报 5 级，背 <strong>0无1缩2平移，3抬4弱5正常</strong>）；肌张力＝<strong>第一句必喊“完全放松别用力”</strong>再被动弯伸。</li>
+      <li><strong>PNF 三招（全用坐姿抱头拉胸大肌）</strong>：先拉开到阈值 → <strong>HR</strong> 顶住不动 10s→你拉；<strong>CR</strong> 往前合拢动起来→你拉；<strong>AC</strong> 顶 10s→<strong>他自己往后扩（交互抑制）</strong>。</li>
+    </ol>
+  </section>
+
+  <!-- SECTION A -->
+  <div class="sec-head" id="secA">
+    <h2>一、绷带包扎（5 签）</h2>
+    <span>全部同起手 · 同收尾</span>
+  </div>
+
+  <!-- Universal Start SVG Card -->
+  <article class="card" style="border-style:dashed;border-color:#d97706;">
+    <div class="card-top">
+      <div>
+        <h3>🔑 通用起手（斜角压圈）& 收尾查血运</h3>
+        <div class="sub">下面 5 种包扎全部套这个头和尾，直接复用！</div>
+      </div>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 420 96" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="28" width="110" height="40" rx="14" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <polygon points="48,26 78,26 68,68 38,68" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+        <polygon points="52,14 68,26 48,26" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+        <text x="63" y="88" font-size="11" text-anchor="middle" fill="#1f1d1a" font-weight="700">1.斜放露小角</text>
+        <path d="M126 48 L142 48" stroke="#c2410c" stroke-width="2.5" marker-end="url(#arr)"/>
+
+        <rect x="150" y="28" width="110" height="40" rx="14" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <rect x="184" y="26" width="38" height="44" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+        <polygon points="193,26 213,26 203,44" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+        <text x="205" y="88" font-size="11" text-anchor="middle" fill="#1f1d1a" font-weight="700">2.小角折下来</text>
+        <path d="M268 48 L284 48" stroke="#c2410c" stroke-width="2.5"/>
+
+        <rect x="292" y="28" width="118" height="40" rx="14" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <rect x="328" y="26" width="42" height="44" fill="#fff" stroke="#166534" stroke-width="2.2"/>
+        <line x1="328" y1="38" x2="370" y2="38" stroke="#86efac" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="351" y="88" font-size="11" text-anchor="middle" fill="#166534" font-weight="700">3.第2圈盖死防滑</text>
+      </svg>
+    </div>
+    <div class="say"><strong>🎙 收尾万能结束语（捏指尖 1 秒看回红）：</strong>“松紧适中，不凉不麻，检查末梢血液循环正常，包扎完毕。”</div>
+  </article>
+
+  <!-- Card 1 -->
+  <article class="card" data-id="a1">
+    <div class="card-top">
+      <div>
+        <h3>1. 环形包扎法</h3>
+        <div class="sub">适用：手腕、额头、手指（粗细均匀处）</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('a1', this)">记牢</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 360 74" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="18" width="320" height="36" rx="16" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <rect x="132" y="15" width="96" height="42" rx="4" fill="#fff" stroke="#c2410c" stroke-width="2.2"/>
+        <line x1="142" y1="16" x2="142" y2="56" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="218" y1="16" x2="218" y2="56" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <text x="180" y="40" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="800">完全重叠 4~5 圈</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li>盖无菌敷料 → 斜角压圈固定起手。</li>
+      <li><strong>每圈完全盖住前一圈</strong>（像戴护腕），绕 <strong>4～5 圈</strong>盖超敷料。</li>
+      <li>尾巴塞进最外圈缝隙（固定在外侧，别压伤口）+ 捏指尖查血运。</li>
+    </ol>
+  </article>
+
+  <!-- Card 2 -->
+  <article class="card" data-id="a2">
+    <div class="card-top">
+      <div>
+        <h3>2. 螺旋型包扎法</h3>
+        <div class="sub">适用：上臂、躯干（粗细相近部位）</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('a2', this)">记牢</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 360 80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="18" width="320" height="38" rx="16" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <rect x="46" y="16" width="32" height="42" fill="#fff" stroke="#166534" stroke-width="2"/>
+        <polygon points="78,16 112,16 102,58 68,58" fill="#fff" stroke="#c2410c" stroke-width="1.8"/>
+        <polygon points="108,16 142,16 132,58 98,58" fill="#fff" stroke="#c2410c" stroke-width="1.8"/>
+        <polygon points="138,16 172,16 162,58 128,58" fill="#fff" stroke="#c2410c" stroke-width="1.8"/>
+        <polygon points="168,16 202,16 192,58 158,58" fill="#fff" stroke="#c2410c" stroke-width="1.8"/>
+        <rect x="202" y="16" width="34" height="42" fill="#fff" stroke="#166534" stroke-width="2"/>
+        <text x="62" y="72" font-size="10.5" text-anchor="middle" fill="#166534" font-weight="700">平绕2圈</text>
+        <text x="142" y="72" font-size="10.5" text-anchor="middle" fill="#c2410c" font-weight="700">斜绕·每圈压 1/2~1/3</text>
+        <text x="219" y="72" font-size="10.5" text-anchor="middle" fill="#166534" font-weight="700">转平收尾</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li>盖敷料 → 先<strong>平绕 2 圈</strong>环形起手。</li>
+      <li>第 3 圈起斜向上绕，<strong>每圈压住前一圈 1/2～1/3</strong>。</li>
+      <li>盖严敷料后<strong>转平绕 1～2 圈</strong>压齐斜边 → 塞缝固定 + 查血运。</li>
+    </ol>
+  </article>
+
+  <!-- Card 3 -->
+  <article class="card" data-id="a3">
+    <div class="card-top">
+      <div>
+        <h3>3. 螺旋反折形包扎 ⭐易考难点</h3>
+        <div class="sub">适用：前臂、小腿（上下粗细不等）</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('a3', this)">记牢</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 360 88" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="24,26 334,14 334,64 24,52" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <rect x="44" y="24" width="30" height="30" fill="#fff" stroke="#166534" stroke-width="1.8"/>
+        <!-- Fold chevrons -->
+        <path d="M90,22 L114,39 L90,56 M124,20 L148,39 L124,58 M158,19 L182,39 L158,59 M192,18 L216,39 L192,60" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linejoin="round"/>
+        <line x1="88" y1="39" x2="230" y2="39" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="234" y="16" width="32" height="46" fill="#fff" stroke="#166534" stroke-width="1.8"/>
+        <text x="155" y="78" font-size="11" text-anchor="middle" fill="#1d4ed8" font-weight="700">左手拇指按正中 · 右手向下翻折 · 折点排成一条直线</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li>从细端（腕）<strong>环形起手 2～3 圈</strong>。</li>
+      <li>绕到正面时：<strong>左手大拇指按住绷带正中 → 右手把绷带向下翻折</strong> → 绕回背面拉紧。</li>
+      <li>每圈压前一圈 <strong>1/2～1/3</strong>，反折点对齐排直线 → 最后<strong>转平绕 2 圈收尾</strong> + 查血运。</li>
+    </ol>
+    <div class="pit"><strong>⚠️ 死红线：反折处绝对不能压在伤口正上方！</strong></div>
+  </article>
+
+  <!-- Card 4 -->
+  <article class="card" data-id="a4">
+    <div class="card-top">
+      <div>
+        <h3>4. 8 字形包扎法 ⭐关节高频</h3>
+        <div class="sub">适用：手背/手掌/腕、肘、膝、踝关节</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('a4', this)">记牢</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 360 88" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="24" width="90" height="36" rx="10" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <rect x="115" y="20" width="120" height="44" rx="14" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <!-- Thumb sticking out -->
+        <rect x="148" y="4" width="22" height="22" rx="8" fill="#f3dfc9" stroke="#166534" stroke-width="2"/>
+        <text x="159" y="19" font-size="9" text-anchor="middle" fill="#166534" font-weight="700">露拇指</text>
+        <!-- Wrist band -->
+        <rect x="78" y="23" width="32" height="38" fill="#fff" stroke="#166534" stroke-width="2"/>
+        <!-- Front band -->
+        <rect x="200" y="20" width="26" height="44" fill="#fff" stroke="#166534" stroke-width="2"/>
+        <!-- Figure 8 cross -->
+        <line x1="108" y1="25" x2="202" y2="62" stroke="#c2410c" stroke-width="4"/>
+        <line x1="108" y1="59" x2="202" y2="22" stroke="#c2410c" stroke-width="4"/>
+        <text x="180" y="81" font-size="11" text-anchor="middle" fill="#c2410c" font-weight="700">腕2圈 → 指根1圈 → 来回8字盖严(3~4回) → 回腕固定</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li>盖敷料 → <strong>手腕环形 2 圈起手</strong> → 斜拉过手背在<strong>手前端（指根）绕 1 圈</strong>。</li>
+      <li>在手腕和前端间来回走<strong>“8”字交叉</strong>（每圈压 1/2～1/3，<strong>走 3～4 个来回直到盖严白敷料</strong>）。</li>
+      <li>最后<strong>回到手腕处</strong>平绕 2 圈塞缝固定 + 查指尖血运。</li>
+    </ol>
+    <div class="pit"><strong>⚠️ 避坑：</strong>大拇指要露出来别包死；余量回手腕绕完固定，别停在手心。</div>
+  </article>
+
+  <!-- Card 5 -->
+  <article class="card" data-id="a5">
+    <div class="card-top">
+      <div>
+        <h3>5. 回返式包扎法</h3>
+        <div class="sub">适用：头部、肢体末端、断肢/残端（示范整只手）</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('a5', this)">记牢</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 360 88" xmlns="http://www.w3.org/2000/svg">
+        <path d="M52,24 L210,24 A22,22 0 0,1 210,64 L52,64 Z" fill="#f3dfc9" stroke="#b08968" stroke-width="1.5"/>
+        <rect x="74" y="23" width="32" height="42" fill="#fff" stroke="#166534" stroke-width="2"/>
+        <!-- Back and forth lines -->
+        <path d="M106,44 L232,44" stroke="#c2410c" stroke-width="3.2"/>
+        <path d="M106,33 L226,33" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <path d="M106,55 L226,55" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <!-- Lock ring -->
+        <rect x="136" y="23" width="24" height="42" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+        <text x="195" y="81" font-size="11" text-anchor="middle" fill="#1f1d1a" font-weight="700">腕起手 → 中/左/右来回翻盖 → 蓝框横向绕2圈锁死 → 回腕收尾</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li>盖敷料、抬高患肢 → <strong>手腕环形 2～3 圈</strong>起手。</li>
+      <li>左手变“蟹钳”（<strong>大拇指按手背、食指按手心，全程死掐别松手！</strong>），右手把绷带翻过顶端：<strong>先正中一道，再左一道、右一道</strong>来回盖严。</li>
+      <li>立刻转<strong>横向环形绕 2～3 圈锁死</strong>回返带 → 螺旋回手腕再环形 2 圈收尾。</li>
+    </ol>
+  </article>
+
+  <!-- SECTION B -->
+  <div class="sec-head" id="secB">
+    <h2>二、肩关节活动检查（2 签）</h2>
+    <span>扶肩防扭身 · 口报角度</span>
+  </div>
+
+  <!-- Card 6 -->
+  <article class="card" data-id="b1">
+    <div class="card-top">
+      <div>
+        <h3>6. 肩关节水平屈伸运动</h3>
+        <div class="sub">即：水平内收（水平屈）+ 水平外展（水平伸）</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('b1', this)">记牢</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 360 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top-down view -->
+        <ellipse cx="170" cy="52" rx="34" ry="16" fill="#e5ded3" stroke="#78716c" stroke-width="1.5"/>
+        <circle cx="170" cy="52" r="10" fill="#fffdf9" stroke="#78716c" stroke-width="1.5"/>
+        <text x="170" y="92" font-size="10.5" text-anchor="middle" fill="#665f56">俯视图（人面朝上 ↑）</text>
+        <!-- Start arm 90 deg -->
+        <line x1="204" y1="52" x2="296" y2="52" stroke="#1f1d1a" stroke-width="3" stroke-dasharray="4 3"/>
+        <text x="304" y="56" font-size="10.5" fill="#1f1d1a" font-weight="700">起点90°</text>
+        <!-- Flexion / Adduction 135 -->
+        <path d="M270,52 A66,66 0 0,0 160,12" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="242" y="19" font-size="11.5" fill="#1d4ed8" font-weight="800">往前抱胸(内收) 0~135°</text>
+        <!-- Extension / Abduction 40 -->
+        <path d="M270,52 A66,66 0 0,1 250,82" fill="none" stroke="#c2410c" stroke-width="3"/>
+        <text x="292" y="84" font-size="11.5" text-anchor="middle" fill="#c2410c" font-weight="800">往后展开(外展) 0~40°</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><strong>体位</strong>：受检者<strong>直立位</strong>，单臂侧平举（<strong>肩外展 90°</strong>），<strong>前臂中立位（大拇指朝上）</strong>；你站侧后方扶肩固定。</li>
+      <li><strong>水平内收（水平屈）</strong>：水平往前抱胸到底 → 正常 <strong>0°～135°</strong>。</li>
+      <li><strong>水平外展（水平伸）</strong>：水平往后展开到底 → 正常 <strong>0°～40°</strong>。</li>
+    </ol>
+    <div class="say"><strong>🎙 照念：</strong>“直立位，肩外展 90 度、前臂中立位（大拇指朝上）。水平内收正常 0~135 度，水平外展正常 0~40 度。”</div>
+  </article>
+
+  <!-- Card 7 -->
+  <article class="card" data-id="b2">
+    <div class="card-top">
+      <div>
+        <h3>7. 肩关节内旋及外旋</h3>
+        <div class="sub">大臂架平当轴心，小臂像雨刮器上下翻！</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('b2', this)">记牢</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 360 98" xmlns="http://www.w3.org/2000/svg">
+        <!-- Side view of elbow pivot -->
+        <circle cx="130" cy="50" r="8" fill="#1f1d1a"/>
+        <text x="72" y="54" font-size="11" fill="#665f56" font-weight="700">大臂架平90°</text>
+        <!-- Start forearm forward -->
+        <line x1="130" y1="50" x2="215" y2="50" stroke="#1f1d1a" stroke-width="3" stroke-dasharray="4 3"/>
+        <text x="222" y="54" font-size="10.5" fill="#1f1d1a" font-weight="700">屈肘90°起点</text>
+        <!-- External rotation UP -->
+        <line x1="130" y1="50" x2="130" y2="10" stroke="#1d4ed8" stroke-width="3.5"/>
+        <path d="M185,50 A55,55 0 0,0 130,14" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="210" y="22" font-size="11.5" fill="#1d4ed8" font-weight="800">↑ 向上翻(投降) = 外旋 0~90°</text>
+        <!-- Internal rotation DOWN -->
+        <line x1="130" y1="50" x2="130" y2="90" stroke="#c2410c" stroke-width="3.5"/>
+        <path d="M185,50 A55,55 0 0,1 130,86" fill="none" stroke="#c2410c" stroke-width="2"/>
+        <text x="210" y="84" font-size="11.5" fill="#c2410c" font-weight="800">↓ 向下翻 = 内旋 0~90°</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><strong>体位</strong>：直立位 → <strong>肩外展 90° + 屈肘 90°</strong>（小臂往前平伸，手掌自然微垂），扶肩固定。</li>
+      <li><strong>外旋</strong>：大臂不动，小臂<strong>往上翻</strong> → 正常 <strong>0°～90°</strong>。</li>
+      <li><strong>内旋</strong>：大臂不动，小臂<strong>往下翻</strong> → 正常 <strong>0°～90°</strong>。</li>
+    </ol>
+  </article>
+
+  <!-- SECTION C -->
+  <div class="sec-head" id="secC">
+    <h2>三、肘部肌力与肌张力（2 签）</h2>
+    <span>一个对抗 · 一个放松</span>
+  </div>
+
+  <!-- Card 8 -->
+  <article class="card" data-id="c1">
+    <div class="card-top">
+      <div>
+        <h3>8. 肱二头肌肌力检查 ⭐必背 0~5 级</h3>
+        <div class="sub">肱二头肌管「屈肘」→ 测「抗阻屈肘」</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('c1', this)">记牢</button>
+    </div>
+    <ol class="steps">
+      <li>坐/站/仰卧均可，你<strong>一手托住对方手肘固定，另一手握住手腕</strong>。</li>
+      <li>喊：<strong>“请用力往肩膀方向弯胳膊，跟我较劲！”</strong> 你握腕的手<strong>往外拉直给阻力对抗</strong>。</li>
+      <li>正常能完全扛住阻力 → 报 <strong>5 级（正常肌力）</strong>。</li>
+    </ol>
+    <table class="mini-table">
+      <tr><th style="width:52px;">分级</th><th>口诀：0无 1缩 2平移，3抬 4弱 5正常</th></tr>
+      <tr><td><strong>0 级</strong></td><td>无任何肌肉收缩（死肉）</td></tr>
+      <tr><td><strong>1 级</strong></td><td>有肌肉收缩（肉抖），但无关节活动</td></tr>
+      <tr><td><strong>2 级</strong></td><td>能床面平移活动，但<strong>不能抗重力</strong></td></tr>
+      <tr><td><strong>3 级</strong></td><td><strong>能抗重力</strong>抬离床面，但<strong>不能抗阻力</strong></td></tr>
+      <tr><td><strong>4 级</strong></td><td>能抗<strong>部分阻力</strong>（比正常弱）</td></tr>
+      <tr><td><strong>5 级</strong></td><td>能抗<strong>完全阻力</strong>（正常肌力）</td></tr>
+    </table>
+    <div class="say"><strong>🎙 照念：</strong>“请用力屈肘跟我对抗……报告老师，受检者可完全对抗阻力，肱二头肌肌力 5 级。”</div>
+  </article>
+
+  <!-- Card 9 -->
+  <article class="card" data-id="c2">
+    <div class="card-top">
+      <div>
+        <h3>9. 屈肘肌群肌张力检查</h3>
+        <div class="sub">绝对不要甩胳膊！是彻底放松下的「被动弯伸」</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('c2', this)">记牢</button>
+    </div>
+    <ol class="steps">
+      <li><strong>开口保命第一句</strong>：“请您整条手臂<strong>彻底放松、不要自己用力</strong>，全交给我来动！”</li>
+      <li>一手扶住对方肩/大臂固定，另一手握住手腕。</li>
+      <li>像掰没电的机器人手臂，<strong>先慢后快柔和地来回屈肘、伸肘 3～4 次</strong>（可轻转前臂），体会阻力。</li>
+    </ol>
+    <div class="say"><strong>🎙 照念：</strong>“请手臂完全放松别较劲……报告老师，被动屈伸阻力正常，屈肘肌群肌张力正常（无折刀样增高或软瘫降低）。”</div>
+    <div class="pit"><strong>⚠️ 死红线：</strong>没先喊对方放松直接掰＝头号扣分错！</div>
+  </article>
+
+  <!-- SECTION D -->
+  <div class="sec-head" id="secD">
+    <h2>四、PNF 三种拉伸技术（3 签）</h2>
+    <span>坐姿抱头拉胸大肌 · 一招通吃</span>
+  </div>
+
+  <article class="card" style="background:#fcfaf5;">
+    <div class="card-top">
+      <div>
+        <h3>🔥 一眼分清 PNF 三兄弟（记死这两列！）</h3>
+        <div class="sub">统一姿势：搭档坐着双手抱后脑勺，你站背后扶两肘，先拉到紧绷阈值点</div>
+      </div>
+    </div>
+    <table class="mini-table" style="margin-bottom:4px;">
+      <tr><th>名称</th><th>① 中间往前发力</th><th>② 喊“放松”后往后打开</th></tr>
+      <tr><td><strong>HR 维持-放松</strong></td><td>顶住<strong>不动</strong> 5~10s</td><td>他变面条，<strong>你被动拉开</strong></td></tr>
+      <tr><td><strong>CR 收缩-放松</strong></td><td>允许<strong>往前合拢动起来</strong></td><td>他变面条，<strong>你被动拉开</strong></td></tr>
+      <tr><td><strong>AC 主动肌收缩</strong></td><td>顶住<strong>不动</strong> 10s</td><td>你纯轻扶，<strong>他自己往后扩</strong></td></tr>
+    </table>
+  </article>
+
+  <!-- Card 10 -->
+  <article class="card" data-id="d1">
+    <div class="card-top">
+      <div>
+        <h3>10. 维持-放松（HR · PNF）</h3>
+        <div class="sub">关键词：静力憋住不动 5～10 秒 → 你帮他掰更开</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('d1', this)">记牢</button>
+    </div>
+    <ol class="steps">
+      <li>坐姿抱头，你站背后扶两肘，先被动往后拉到<strong>紧绷阈值点</strong>停住。</li>
+      <li>让他两肘往前发力对抗，你<strong>死顶住不让肘动（等长收缩）维持 5～10 秒</strong>。</li>
+      <li>喊“放松” → <strong>他彻底松掉，你被动把两肘继续往后拉开</strong>到新阈值（重复 2～3 轮）。</li>
+    </ol>
+    <div class="say"><strong>🎙 照念：</strong>“拉到阻力点，向前发力对抗但手肘不动维持 10 秒……放松，我被动帮您拉开到新阻力点。”</div>
+  </article>
+
+  <!-- Card 11 -->
+  <article class="card" data-id="d2">
+    <div class="card-top">
+      <div>
+        <h3>11. 收缩-放松（CR · PNF）</h3>
+        <div class="sub">关键词：往前合拢动起来（向心收缩）→ 你帮他掰更开</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('d2', this)">记牢</button>
+    </div>
+    <ol class="steps">
+      <li>同样先被动往后拉到<strong>阈值点</strong>。</li>
+      <li>给适当阻力，但<strong>允许他胸大肌发力把两肘往前合拢到最前面（向心收缩，幅度做明显！）</strong>。</li>
+      <li>到顶点喊“放松” → <strong>他彻底变面条，全程由你被动把两肘往后拉</strong>到比之前更深的新阈值。</li>
+    </ol>
+    <div class="say"><strong>🎙 照念：</strong>“克服我的阻力向前合拢做完全向心收缩……放松，我被动牵拉到新的更深阻力点。”</div>
+  </article>
+
+  <!-- Card 12 -->
+  <article class="card" data-id="d3">
+    <div class="card-top">
+      <div>
+        <h3>12. 主动肌收缩（AC · PNF）</h3>
+        <div class="sub">关键词：往后扩胸时你不上力、全靠他自己往后扩（交互抑制！）</div>
+      </div>
+      <button class="chk-btn" onclick="toggle('d3', this)">记牢</button>
+    </div>
+    <ol class="steps">
+      <li>同样先拉到<strong>阈值点</strong> → 让他往前顶你、你顶住对抗 <strong>10 秒</strong>。</li>
+      <li>喊“放松” → <strong>你不上力、既不挡也不硬掰（手轻扶保护）</strong>，让<strong>他自己用背肌主动往后扩胸打开</strong>到新阈值！</li>
+      <li>到新阈值再往前对抗 10 秒，循环 2～3 轮。</li>
+    </ol>
+    <div class="say"><strong>🎙 照念：</strong>“先向前对抗 10 秒……放松，现在请自己发力往后扩胸打开，运用<strong>交互抑制原理</strong>让胸大肌更深放松。”</div>
+  </article>
+
+  <!-- Quiz -->
+  <section class="quiz-box" id="secQ">
+    <h2>🎲 进考场前 1 分钟闭眼抽签</h2>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--muted);">脑子里过一遍动作和台词，再点「看答案」核对！</p>
+    <div id="quizWrap"></div>
+    <div class="btn-row">
+      <button class="btn" onclick="showAns()">👁 看答案</button>
+      <button class="btn btn-primary" onclick="draw()">🎲 换一组签</button>
+    </div>
+  </section>
+
+  <div class="foot-note">今晚考试顺利 · 12 签全拿捏 🎓</div>
+</main>
+
+<script>
+const KEY = 'baojian_mobile_done_v1';
+let done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+
+function syncUI() {
+  document.querySelectorAll('.card[data-id]').forEach(el => {
+    const id = el.dataset.id;
+    const isDone = done.has(id);
+    el.classList.toggle('done', isDone);
+    const btn = el.querySelector('.chk-btn');
+    if (btn) btn.textContent = isDone ? '✅ 已记牢' : '记牢';
+  });
+  document.getElementById('doneStat').textContent = `已过目 ${done.size} / 12 签`;
+}
+
+function toggle(id) {
+  if (done.has(id)) done.delete(id); else done.add(id);
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+  syncUI();
+}
+
+const POOL_A = [
+  { t: '环形包扎法', ask: '每圈怎么叠？绕几圈？最后别忘查什么？', ans: '斜角压圈起手 → 每圈完全重叠绕 4~5 圈 → 尾巴塞最外圈缝隙（外侧）→ 捏指尖查末梢血运正常。' },
+  { t: '螺旋型包扎法', ask: '起手几圈？后圈压前圈多少？怎么收尾？', ans: '平绕 2 圈起手 → 第 3 圈起斜绕压前一圈 1/2~1/3 → 最后转平绕 1~2 圈收尾塞缝 + 查血运。' },
+  { t: '螺旋反折形包扎', ask: '哪只手按？哪只手翻？反折线死红线是什么？', ans: '细端环形 2~3 圈 → 左手拇指按正中、右手向下翻折 → 压 1/2~1/3 且折点排直线，绝不能压在伤口上！最后转平收尾。' },
+  { t: '8 字形包扎法', ask: '腕和前端各几圈？大拇指怎么处理？绕几回？', ans: '腕 2 圈 → 指根 1 圈 → 来回 8 字交叉 3~4 回直到盖严白敷料（露大拇指，压 1/2~1/3）→ 回手腕绕 2 圈固定 + 查血运。' },
+  { t: '回返式包扎法', ask: '翻盖顺序是什么？怎么防散？最后怎么锁死？', ans: '腕 2~3 圈起手 → 左手拇指食指死掐前后不松手，右手“正中→左→右”来回盖严 → 横向绕 2~3 圈锁死 → 螺旋回腕收尾。' }
+];
+
+const POOL_B = [
+  { t: '肩关节水平屈伸运动', ask: '前臂什么位？水平内收和外展正常角度分别是？', ans: '直立，肩外展 90°、前臂中立位（大拇指朝上），扶肩固定。往前抱胸（水平内收/屈）0~135°；往后展开（水平外展/伸）0~40°。' },
+  { t: '肩关节内旋及外旋', ask: '起始体位是什么？外旋、内旋方向和角度？', ans: '直立，肩外展 90° + 屈肘 90°，大臂架平不动。小臂往上翻=外旋 0~90°；往下翻=内旋 0~90°。' },
+  { t: '肱二头肌肌力检查', ask: '手怎么放？请背出 2 级、3 级、4 级肌力！', ans: '托肘固定 + 握腕往外拉，让他用力屈肘对抗，正常报 5 级。口诀：0无1缩2平移(不抗重)，3抬(抗重不抗阻)4弱(部分阻力)5正常。' },
+  { t: '屈肘肌群肌张力检查', ask: '开口保命第一句说什么？手怎么做？', ans: '第一句必说：“请整条手臂彻底放松、不要自己用力！” 扶肩握腕，先慢后快柔和被动屈伸肘关节 3~4 次，报肌张力正常。' },
+  { t: '维持-放松（HR · PNF）', ask: '示范啥肌群？对抗时肘动不动？谁往后拉开？', ans: '坐姿抱头拉胸大肌。先拉到阈值 → 向前顶住不动（等长）5~10 秒 → 喊放松（变面条）→ 你被动往后拉开到新阈值。' },
+  { t: '收缩-放松（CR · PNF）', ask: '和 HR 唯一区别在哪？往后拉时谁出力？', ans: '先拉到阈值 → 给轻阻力允许他往前合拢动起来（向心收缩到底）→ 喊放松（变面条）→ 全程由你被动往后拉到更深阈值。' },
+  { t: '主动肌收缩（AC · PNF）', ask: '往后扩胸时你上力吗？要报出什么原理词？', ans: '先拉到阈值 → 向前顶住对抗 10 秒 → 喊放松 → 你不上力纯轻扶，让他自己用背肌主动往后扩胸！报“交互抑制原理”。' }
+];
+
+function draw() {
+  const a = POOL_A[Math.floor(Math.random() * POOL_A.length)];
+  const b = POOL_B[Math.floor(Math.random() * POOL_B.length)];
+  document.getElementById('quizWrap').innerHTML = [
+    { tag: '左签 · 绷带包扎', x: a },
+    { tag: '右签 · 康复 / PNF', x: b }
+  ].map(item => `
+    <div class="q-item">
+      <div style="font-size:11.5px;color:var(--muted);font-weight:700;">${item.tag}</div>
+      <div class="q-title">${item.x.t}</div>
+      <div class="q-ask">👨‍🏫 追问：${item.x.ask}</div>
+      <div class="q-ans"><strong>✅ 标准答案：</strong>${item.x.ans}</div>
+    </div>
+  `).join('');
+}
+function showAns() {
+  document.querySelectorAll('.q-ans').forEach(e => e.classList.add('show'));
+}
+
+syncUI();
+draw();
+</script>
+</body>
+</html>
